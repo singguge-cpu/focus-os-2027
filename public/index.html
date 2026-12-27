@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusOS 2027 — Local-First Habit Heatmap, OKR Goals &amp; Savings OS</title>
+  <meta name="description" content="Zero-subscription, 100% browser-local 2027 Personal Operating System: GitHub-style habit heatmap, quarterly OKR goals, savings & net-worth projection, and Pomodoro focus timer." />
+  <meta property="og:title" content="FocusOS 2027 — Your Local-First 2027 Personal OS" />
+  <meta property="og:description" content="Track 2027 habits, quarterly goals, monthly savings, and deep work sessions privately in your browser. Zero login, zero subscription." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-mode="dark">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <strong>FocusOS 2027</strong>
+          <small id="t-subtitle">Local-First Personal Operating System</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill-group" role="group" aria-label="Language">
+          <button type="button" class="pill active" data-lang="en">EN</button>
+          <button type="button" class="pill" data-lang="ja">日本語</button>
+          <button type="button" class="pill" data-lang="zh">中文</button>
+        </div>
+        <button type="button" class="icon-toggle" id="btn-mode" title="Toggle Theme">☀️</button>
+        <a id="link-starter" href="https://singguge.gumroad.com/l/2027-starter-pack" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">Free A4 Pack</a>
+        <a id="link-pro" href="https://singguge.gumroad.com/l/focus-os-2027-pro" target="_blank" rel="noopener noreferrer" class="btn-emerald-sm">Get Offline Pro ($9.99)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Top Summary KPIs -->
+    <section class="kpi-row">
+      <div class="card kpi">
+        <span class="kpi-label" id="t-kpi-streak">Today's Habit Completion</span>
+        <strong class="kpi-value" id="v-habit-pct">0%</strong>
+        <span class="kpi-sub" id="v-habit-sub">0 / 0 completed today</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label" id="t-kpi-okr">2027 Goals Progress</span>
+        <strong class="kpi-value" id="v-okr-pct">0%</strong>
+        <span class="kpi-sub" id="v-okr-sub">Across active quarterly OKRs</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label" id="t-kpi-savings">Projected 2027 Year-End Savings</span>
+        <strong class="kpi-value text-emerald" id="v-savings-proj">$18,000</strong>
+        <span class="kpi-sub" id="v-savings-rate">Savings rate: 30%</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi-label" id="t-kpi-focus">Deep Work Sessions</span>
+        <strong class="kpi-value" id="v-focus-mins">0 min</strong>
+        <span class="kpi-sub" id="t-kpi-privacy">100% stored locally in your browser</span>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace-cols">
+      <!-- LEFT: Habits + Heatmap + OKRs -->
+      <div class="col-stack">
+        <!-- Habit Tracker & Heatmap -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="t-habits-title">Daily Habits &amp; Consistency Heatmap</h2>
+              <p class="muted" id="t-habits-sub">Click a habit to check off today. Keep the emerald chain unbroken in 2027.</p>
+            </div>
+          </div>
+
+          <div id="habit-list" class="habit-list"></div>
+
+          <form id="habit-form" class="inline-form">
+            <input id="habit-input" type="text" maxlength="40" placeholder="Add a new 2027 habit (e.g., Ship 1 feature, Walk 8k steps)..." />
+            <button type="submit" class="btn-solid" id="t-add-habit">+ Add</button>
+          </form>
+
+          <div class="heatmap-wrap">
+            <div class="heatmap-head">
+              <span id="t-heatmap-label">Last 12 Weeks Consistency</span>
+              <span class="legend">Less <i class="hm-0"></i><i class="hm-1"></i><i class="hm-2"></i><i class="hm-3"></i> More</span>
+            </div>
+            <div id="heatmap-grid" class="heatmap-grid" aria-label="Habit consistency heatmap"></div>
+          </div>
+        </section>
+
+        <!-- 2027 Quarterly OKRs -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="t-okr-title">2027 Quarterly Goals (OKRs)</h2>
+              <p class="muted" id="t-okr-sub">Slide progress bars as you hit milestones throughout the year.</p>
+            </div>
+          </div>
+          <div id="okr-list" class="okr-list"></div>
+          <form id="okr-form" class="inline-form">
+            <select id="okr-quarter" aria-label="Quarter">
+              <option value="Q1">Q1</option>
+              <option value="Q2">Q2</option>
+              <option value="Q3">Q3</option>
+              <option value="Q4">Q4</option>
+            </select>
+            <input id="okr-input" type="text" maxlength="55" placeholder="Add a 2027 milestone goal..." />
+            <button type="submit" class="btn-solid" id="t-add-okr">+ Goal</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT: Deep Work Pomodoro + 2027 Savings Simulator + Backup/Pro -->
+      <div class="col-stack">
+        <!-- Deep Work Pomodoro & Ambient Sound -->
+        <section class="card timer-card">
+          <div class="card-head">
+            <div>
+              <h2 id="t-timer-title">Deep Work Focus Timer</h2>
+              <p class="muted" id="t-timer-sub">Built-in warm brown noise synth (zero external audio).</p>
+            </div>
+            <button type="button" class="pill" id="btn-ambient">🎧 Focus Noise: OFF</button>
+          </div>
+
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="timer-presets">
+            <button type="button" class="chip active" data-mins="25">25m Sprint</button>
+            <button type="button" class="chip" data-mins="50">50m Deep</button>
+            <button type="button" class="chip" data-mins="5">5m Break</button>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="btn-emerald" id="btn-timer-toggle">Start Focus</button>
+            <button type="button" class="btn-outline" id="btn-timer-reset">Reset</button>
+          </div>
+        </section>
+
+        <!-- 2027 Savings & Net-Worth Simulator -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="t-fin-title">2027 Savings &amp; Net-Worth Simulator</h2>
+              <p class="muted" id="t-fin-sub">Model your monthly cashflow and year-end wealth target.</p>
+            </div>
+          </div>
+
+          <div class="fin-grid">
+            <label class="field">
+              <span id="t-fin-start">Starting Savings ($)</span>
+              <input id="fin-start" type="number" min="0" step="500" value="5000" />
+            </label>
+            <label class="field">
+              <span id="t-fin-target">2027 Goal ($)</span>
+              <input id="fin-target" type="number" min="1000" step="1000" value="25000" />
+            </label>
+            <label class="field">
+              <span id="t-fin-inc">Monthly Income ($)</span>
+              <input id="fin-inc" type="number" min="0" step="100" value="5000" />
+            </label>
+            <label class="field">
+              <span id="t-fin-exp">Monthly Expenses ($)</span>
+              <input id="fin-exp" type="number" min="0" step="100" value="3500" />
+            </label>
+          </div>
+
+          <div class="fin-bar-box">
+            <div class="fin-bar-meta">
+              <span id="fin-monthly-net">Monthly net savings: +$1,500</span>
+              <strong id="fin-goal-pct">92% of goal</strong>
+            </div>
+            <div class="progress-track"><div id="fin-progress-fill" class="progress-fill" style="width:92%"></div></div>
+            <div id="fin-chart" class="mini-bars" aria-label="12-month projected savings"></div>
+          </div>
+        </section>
+
+        <!-- Local Data & Offline Pro Upgrade Card -->
+        <section class="card pro-card">
+          <span class="pro-badge">ZERO SUBSCRIPTION · LIFETIME KIT</span>
+          <h3 id="t-pro-title">Take FocusOS 2027 Completely Offline Forever</h3>
+          <p class="muted" id="t-pro-desc">
+            Download the standalone single-file Offline Pro HTML app + Printable A4 2027 Quarterly Planner + 12-Month Net-Worth &amp; Budget CSV Spreadsheet + full deployable source code.
+          </p>
+          <div class="pro-actions">
+            <a id="link-pro-card" href="https://singguge.gumroad.com/l/focus-os-2027-pro" target="_blank" rel="noopener noreferrer" class="btn-emerald">Download Offline Pro Kit ($9.99) →</a>
+            <a id="link-starter-card" href="https://singguge.gumroad.com/l/2027-starter-pack" target="_blank" rel="noopener noreferrer" class="btn-outline">Grab Free 2027 Starter Pack ($0+)</a>
+          </div>
+          <div class="backup-row">
+            <button type="button" class="text-btn" id="btn-export-json">↓ Export Local JSON Backup</button>
+            <button type="button" class="text-btn" id="btn-reset-demo">↺ Reset Sample Data</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <span>FocusOS 2027 · 100% Local-First Privacy Architecture (No account, no cloud tracking)</span>
+    <span>© 2026-2027 FocusOS</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

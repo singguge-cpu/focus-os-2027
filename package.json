@@ -1,0 +1,13 @@
+{
+  "name": "focus-os-2027",
+  "version": "1.0.0",
+  "description": "FocusOS 2027 — Local-First 2027 Habit Heatmap, OKR Goals, Savings Tracker & Focus Timer (EN / JP / ZH)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
