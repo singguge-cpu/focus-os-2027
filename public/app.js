@@ -100,7 +100,8 @@
         { id: 'o3', q: 'Q3', title: 'Master conversational Japanese / English fluency', pct: 20 }
       ],
       finance: { start: 5000, target: 25000, inc: 5000, exp: 3500 },
-      history: generateSeedHistory()
+      history: generateSeedHistory(),
+      lastDate: todayKey
     };
   }
 
@@ -109,6 +110,13 @@
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) state = { ...state, ...JSON.parse(raw) };
   } catch {}
+  if (state.lastDate && state.lastDate !== todayKey) {
+    state.habits = (state.habits || []).map((h) => ({ ...h, doneToday: false }));
+    state.lastDate = todayKey;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  } else if (!state.lastDate) {
+    state.lastDate = todayKey;
+  }
 
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
@@ -260,7 +268,13 @@
         if (!o) return;
         o.pct = Number(inp.value);
         save();
-        renderOkrs();
+        const item = inp.closest('.okr-item');
+        const pctEl = item?.querySelector('.okr-pct');
+        if (pctEl) pctEl.textContent = `${o.pct}%`;
+        const avgNow = state.okrs.length
+          ? Math.round(state.okrs.reduce((s, x) => s + x.pct, 0) / state.okrs.length)
+          : 0;
+        document.getElementById('v-okr-pct').textContent = `${avgNow}%`;
       });
     });
 
